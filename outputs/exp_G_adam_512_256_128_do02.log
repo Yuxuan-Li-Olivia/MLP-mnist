@@ -1,0 +1,7 @@
+device=cpu
+hidden_dims=(512, 256, 128) dropout=0.2
+epoch 1/5: train_loss=0.3036 test_loss=0.1238 test_acc=96.19%
+epoch 2/5: train_loss=0.1260 test_loss=0.1006 test_acc=96.89%
+epoch 3/5: train_loss=0.0920 test_loss=0.0742 test_acc=97.75%
+epoch 4/5: train_loss=0.0755 test_loss=0.0746 test_acc=97.77%
+epoch 5/5: train_loss=0.0639 test_loss=0.0700 test_acc=98.00%

@@ -1,0 +1,22 @@
+device=cpu
+hidden_dims=(512, 256, 128) dropout=0.2
+epoch 1/20: train_loss=0.3036 test_loss=0.1238 test_acc=96.19%
+epoch 2/20: train_loss=0.1260 test_loss=0.1006 test_acc=96.89%
+epoch 3/20: train_loss=0.0920 test_loss=0.0742 test_acc=97.75%
+epoch 4/20: train_loss=0.0755 test_loss=0.0746 test_acc=97.77%
+epoch 5/20: train_loss=0.0639 test_loss=0.0700 test_acc=98.00%
+epoch 6/20: train_loss=0.0564 test_loss=0.0757 test_acc=97.95%
+epoch 7/20: train_loss=0.0520 test_loss=0.0748 test_acc=97.99%
+epoch 8/20: train_loss=0.0451 test_loss=0.0634 test_acc=98.18%
+epoch 9/20: train_loss=0.0425 test_loss=0.0713 test_acc=98.03%
+epoch 10/20: train_loss=0.0395 test_loss=0.0709 test_acc=98.21%
+epoch 11/20: train_loss=0.0351 test_loss=0.0645 test_acc=98.23%
+epoch 12/20: train_loss=0.0335 test_loss=0.0746 test_acc=98.16%
+epoch 13/20: train_loss=0.0344 test_loss=0.0790 test_acc=97.92%
+epoch 14/20: train_loss=0.0308 test_loss=0.0747 test_acc=98.24%
+epoch 15/20: train_loss=0.0299 test_loss=0.0730 test_acc=98.35%
+epoch 16/20: train_loss=0.0292 test_loss=0.0691 test_acc=98.31%
+epoch 17/20: train_loss=0.0262 test_loss=0.0740 test_acc=98.43%
+epoch 18/20: train_loss=0.0257 test_loss=0.0733 test_acc=98.35%
+epoch 19/20: train_loss=0.0218 test_loss=0.0710 test_acc=98.27%
+epoch 20/20: train_loss=0.0233 test_loss=0.0867 test_acc=98.15%
