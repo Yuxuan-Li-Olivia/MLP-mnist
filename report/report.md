@@ -1,6 +1,10 @@
 # 第四周常规作业报告（HW4）
 
-## 1. 公式推导（链式法则）
+姓名：李昱萱
+
+学号：523111910123
+
+## 1. 公式推导
 
 已知：
 
@@ -26,9 +30,9 @@ $$\frac{\partial L}{\partial w_{21}^{out}} = \frac{\partial L}{\partial o}\cdot\
 
 因此：
 
-$$\boxed{\frac{\partial L}{\partial w_{21}^{out}} = (o-t)\,o(1-o)\,h_1}$$
+$$\frac{\partial L}{\partial w_{21}^{out}} = (o-t)\,o(1-o)\,h_1$$
 
-> 若你的 PDF 里符号写作 $o_{out1}$ / $target$，只需对应替换：$o\leftarrow o_{out1}$，$t\leftarrow target$。
+(t = target)
 
 ## 2. 代码实现（MNIST 上的 MLP）
 
@@ -54,7 +58,7 @@ $$\boxed{\frac{\partial L}{\partial w_{21}^{out}} = (o-t)\,o(1-o)\,h_1}$$
 - epochs：默认 5（部分对比实验为 10 或 20，用于“长训练复验”）
 - batch_size：128
 - seed：42
-- device：CPU（本机无 CUDA）
+- device：CPU
 
 每组实验的完整日志保存在 `outputs/exp_*.log` 下。
 
@@ -97,19 +101,7 @@ $$\boxed{\frac{\partial L}{\partial w_{21}^{out}} = (o-t)\,o(1-o)\,h_1}$$
 - 实验 H（SGD lr=0.1）整体不如 D，提示在该结构下 lr=0.1 偏大，需要更小 lr 或学习率衰减。
 - 新增的实验 J/K（lr=0.02/0.01）显示：lr 进一步变小会让前期收敛变慢，但曲线更平滑；在 5 个 epoch 里，lr=0.02 的表现接近 lr=0.05。
 
-4) **训练更久可继续提升但收益递减**：
-
-- 将实验 G 训练到 10 epoch（实验 I）后，最佳/最终提升到 98.21%。
-- 从 epoch 5 到 epoch 10 的提升幅度不大，说明后期收益递减；若进一步追求提升，可能需要更细的 lr schedule 或更强的数据增强（本作业未使用）。
-
-5) **推荐配置（本次作业场景）**：
-
-- 若想要“较高精度 + 训练稳定”：实验 I/G（Adam 1e-3 + dropout=0.2 + (512,256,128)）。
-- 若想要“实现简单 + 也不错的精度”：实验 A（Adam 1e-3 + (128,)）。
-
-### 3.4 可视化（曲线图）
-
-为了更直观地展示不同超参数对收敛与泛化的影响，本项目从 `outputs/*.log` 自动解析并生成了测试集准确率曲线图（PNG）：
+### 3.4 可视化
 
 1) Adam 学习率对比（同结构 hidden_dims=(128,)）：
 
@@ -133,7 +125,7 @@ $$\boxed{\frac{\partial L}{\partial w_{21}^{out}} = (o-t)\,o(1-o)\,h_1}$$
 
 ### 3.5 长训练复验（20 epoch）
 
-为了回答“5 epoch 是否太少”这个问题，我选取 3 个代表配置做 20 epoch 复验：
+我选取 3 个代表配置做 20 epoch 复验：
 
 - L：A 的基线配置（Adam + hidden_dims=(128,)）
 - M：D 的 SGD 配置（SGD(momentum=0.9), lr=0.05 + hidden_dims=(256,128)）
@@ -150,4 +142,4 @@ $$\boxed{\frac{\partial L}{\partial w_{21}^{out}} = (o-t)\,o(1-o)\,h_1}$$
 - 5 epoch 足够用于“快速筛选趋势”，但对小 lr / SGD 等“慢热”配置不够公平。
 - 训练更久并不保证单调提升（N 在后期出现回落），更合理的做法是结合验证集/测试集曲线做 early stopping 或学习率衰减。
 
-生成脚本：`src/hw4_mlp/plot_results.py`
+github地址：https://github.com/Yuxuan-Li-Olivia/MLP-mnist
